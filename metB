@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" default-locale="en-US">
+  <info>
+    <title>Metallurgical and Materials Transactions B – Custom</title>
+    <title-short>MMT B Custom</title-short>
+    <id>http://www.zotero.org/styles/mmtb-custom</id>
+    <link href="http://www.zotero.org/styles/mmtb-custom" rel="self"/>
+    <category citation-format="numeric"/>
+    <category field="chemistry"/>
+    <issn>1073-5615</issn>
+    <eissn>1543-1916</eissn>
+    <updated>2025-12-07T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- Macro for authors: show all names, no et al. -->
+  <macro name="author">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+    </names>
+  </macro>
+
+  <!-- Macro for journal abbreviation -->
+  <macro name="journal">
+    <text variable="container-title" form="short"/>
+  </macro>
+
+  <!-- Macro for volume, page, DOI -->
+  <macro name="volume-page-doi">
+    <group delimiter=", ">
+      <text variable="volume"/>
+      <text variable="page"/>
+      <text variable="DOI" prefix="https://doi.org/"/>
+    </group>
+  </macro>
+
+  <!-- Macro for books -->
+  <macro name="book">
+    <group delimiter=", ">
+      <text macro="author"/>
+      <text variable="title"/>
+      <text variable="edition" prefix=", " suffix=" ed."/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <text variable="page" prefix=", pp. "/>
+      <text variable="issued" form="year"/>
+    </group>
+  </macro>
+
+  <!-- Macro for online sources -->
+  <macro name="online">
+    <group delimiter=", ">
+      <text macro="author"/>
+      <text variable="title"/>
+      <text variable="container-title"/>
+      <date variable="issued" form="year"/>
+      <text variable="URL"/>
+      <text variable="accessed" prefix="Accessed " form="text"/>
+    </group>
+  </macro>
+
+  <!-- Bibliography layout -->
+  <bibliography>
+    <layout suffix=".">
+      <group delimiter=", ">
+        <choose>
+          <if type="book"/>
+            <text macro="book"/>
+          </if>
+          <if type="webpage"/>
+            <text macro="online"/>
+          </if>
+          <else/>
+            <text macro="author"/>
+            <text macro="journal"/>
+            <text variable="issued" form="year"/>
+            <text macro="volume-page-doi"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+
+  <!-- Citation layout (numeric) -->
+  <citation>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+</style>
